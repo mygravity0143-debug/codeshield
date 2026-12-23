@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+backend/data/codeshield.db
+backend/data/projects/

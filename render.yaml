@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: codeshield
+    runtime: python
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: codeshield-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: CODESHIELD_SECRET_KEY
+        generateValue: true
+      - key: CODESHIELD_DATA_DIR
+        value: /var/data
+      - key: CODESHIELD_DB_PATH
+        value: /var/data/codeshield.db
+      - key: PYTHON_VERSION
+        value: 3.12.0
